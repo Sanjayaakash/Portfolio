@@ -1,89 +1,107 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sanaka Portfolio</title>
+  <meta name="theme-color" content="#080b14">
+  <meta name="description" content="Sanjayaakash T — Computer Science Engineering student building software, AI and interactive web experiences.">
+  <title>Sanjayaakash T — Software Developer & AI Enthusiast</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
-
-  <header class="navbar">
-    <div class="logo">⚡ Sanaka</div>
-    <nav>
-      <ul>
-        <li><a href="#home" class="nav-link active">Home</a></li>
-        <li><a href="#about" class="nav-link">About Me</a></li>
-        <li><a href="#works" class="nav-link">My Works</a></li>
-        <li><a href="#contact" class="nav-link">Contact Me</a></li>
-      </ul>
+  <div class="noise" aria-hidden="true"></div>
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="Sanjayaakash home"><span class="brand-mark">S<span>.</span></span><span>SANJAYAAKASH</span></a>
+    <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false"><span></span><span></span></button>
+    <nav class="nav">
+      <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#contact" class="nav-cta">Let's talk <span>↗</span></a>
     </nav>
-    <a href="#contact" class="btn">Hire Me</a>
   </header>
 
-  <section id="home" class="card hero fade-up">
-    <div class="content">
-      <h3>Welcome To My World 🌍</h3>
-      <h1>Hi, I'm <span>Sanjayaakash</span></h1>
-      <h2>I’m a <span class="typing"></span></h2>
-      <p>I craft clean UI and interactive digital experiences with pixel perfection.  
-      Passionate about blending creativity with code 🚀</p>
-      <a href="#works" class="btn pulse">View My Work →</a>
-    </div>
-    <div class="img profile glow h-[120px] w-[120px]">
-      <img style="display:flex;border-radius:50%;align-items: center; justify-content: center;" height="260px" width="250px" src="./Tanjiro.jpg" alt="">
-    </div>
-  </section>
-
-  <section id="about" class="card fade-up">
-    <div class="img profile flip"><img style="display:flex;border-radius:50%;align-items: center; justify-content: center;" height="260px" width="250px" src="./Tanjiro.jpg" alt=""></div>
-    <div class="content">
-      <h2>About Me</h2>
-      <p>I’m Sanjayaakash, a frontend developer who loves turning ideas into beautiful, user-friendly websites.  
-      Always experimenting with new tools, frameworks, and modern design patterns.</p>
-      <h3>Skills</h3>
-      <div class="skills">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JS">
+  <main>
+    <section class="hero section-shell" id="home">
+      <div class="hero-copy reveal">
+        <div class="eyebrow"><span class="status-dot"></span> OPEN TO SOFTWARE ENGINEERING OPPORTUNITIES</div>
+        <p class="hero-kicker">HELLO, WORLD. I'M</p>
+        <h1>Sanjayaakash<span class="name-dot">.</span><br><span class="outline-text">I build</span> <span class="gradient-text" id="rotating-word">intelligent</span><span class="cursor">_</span></h1>
+        <p class="hero-description">Final-year Computer Science Engineering student turning ideas into useful software — from full-stack applications to computer vision and AI-powered experiences.</p>
+        <div class="hero-actions"><a class="button button-primary" href="#projects">Explore my work <span>↘</span></a><a class="button button-ghost" href="mailto:neytsanjay@gmail.com">Get in touch <span>↗</span></a></div>
+        <div class="hero-meta"><span>CHENNAI, INDIA</span><span class="meta-line"></span><span>JAVA · WEB · AI/ML</span></div>
       </div>
-    </div>
-  </section>
-
-  <section id="works" class="card fade-up">
-    <div class="content full">
-      <h2>My Works</h2>
-      <p>Transforming ideas into interactive experiences 👇</p>
-      <div class="carousel">
-        <div class="slides">
-          <div class="work-box">🌐 Portfolio Website <p>Personal brand showcase with animations</p></div>
-          <div class="work-box">📊 Dashboard Design <p>Data visualization and clean UI</p></div>
-          <div class="work-box">🤖 AI Chatbot UI <p>Interactive chatbot with modern design</p></div>
-        </div>
-        <button class="arrow left">❮</button>
-        <button class="arrow right">❯</button>
-        <div class="dots"></div>
+      <div class="hero-art reveal" aria-label="Abstract interactive 3D orbital illustration">
+        <div class="art-grid"></div><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit orbit-three"></div>
+        <div class="core-wrap"><div class="core-glow"></div><div class="core"><span class="core-symbol">&lt;/&gt;</span></div></div>
+        <div class="float-chip chip-java"><span class="chip-icon">J</span><span>JAVA</span></div>
+        <div class="float-chip chip-ai"><span class="chip-icon">✳</span><span>AI / ML</span></div>
+        <div class="float-chip chip-web"><span class="chip-icon">⌘</span><span>WEB DEV</span></div>
+        <div class="float-chip chip-sql"><span class="chip-icon">▤</span><span>SQL</span></div>
+        <div class="art-caption"><span class="caption-line"></span> CURIOUS BY DESIGN</div>
       </div>
-    </div>
-  </section>
+      <a class="scroll-cue" href="#about"><span class="scroll-wheel"></span> SCROLL TO EXPLORE</a>
+    </section>
 
-  <section id="contact" class="card fade-up mb-[10px]">
-    <div class="content full">
-      <h2>Contact Me</h2>
-      <p>Let’s collaborate! Reach out 👇</p>
-      <div class="contact-buttons">
-        <a href="mailto:neytsanjay@gmail.com" class="contact-btn">✉️ Email</a>
-        <a href="tel:+916381634833" class="contact-btn">📞 Phone</a>
-        <a href="https://www.linkedin.com/in/sanjayaakash-t-295451279" target="_blank" class="contact-btn">💼 LinkedIn</a>
-        <a href="https://github.com/Sanjayaakash" target="_blank" class="contact-btn">🐙 GitHub</a>
+    <section class="section-shell section-block" id="about">
+      <div class="section-label reveal"><span>01</span> / ABOUT ME</div>
+      <div class="about-layout">
+        <div class="about-heading reveal"><h2>Engineering ideas<br>into <span class="gradient-text">impact.</span></h2><div class="big-index">01</div></div>
+        <div class="about-copy reveal"><p class="lead">I'm a final-year B.E. Computer Science student at <strong>Panimalar Engineering College</strong>, Chennai, interested in software engineering, AI and data-driven products.</p><p>I enjoy moving between frontend experiences, backend logic and machine learning — understanding the problem, building the solution and refining the details until it feels right.</p><p>Currently focused on strengthening my Java, SQL and full-stack development skills while exploring practical AI applications.</p><div class="about-facts"><div><strong>8.15</strong><span>CGPA / 10</span></div><div><strong>2027</strong><span>GRADUATION</span></div><div><strong>3+</strong><span>PROJECTS</span></div></div></div>
       </div>
-    </div>
-  </section>
+    </section>
 
+    <section class="section-shell section-block" id="skills">
+      <div class="section-label reveal"><span>02</span> / TOOLKIT</div>
+      <div class="section-intro reveal"><h2>Tools of the <span class="gradient-text">trade.</span></h2><p>A growing toolkit for building reliable software and intelligent experiences.</p></div>
+      <div class="skills-grid">
+        <article class="skill-card reveal"><span class="skill-number">01</span><div class="skill-icon">⌘</div><h3>Programming</h3><p>Java · Python · Embedded C</p><div class="skill-bar"><i style="--level:88%"></i></div></article>
+        <article class="skill-card reveal"><span class="skill-number">02</span><div class="skill-icon">◈</div><h3>Web development</h3><p>React · JavaScript · HTML5 · CSS3 · Tailwind CSS</p><div class="skill-bar"><i style="--level:82%"></i></div></article>
+        <article class="skill-card reveal"><span class="skill-number">03</span><div class="skill-icon">⌗</div><h3>Data & databases</h3><p>SQL · Relational database concepts</p><div class="skill-bar"><i style="--level:78%"></i></div></article>
+        <article class="skill-card reveal"><span class="skill-number">04</span><div class="skill-icon">✳</div><h3>AI & computer vision</h3><p>YOLOv8 · OpenCV · ArcFace · CosFace</p><div class="skill-bar"><i style="--level:84%"></i></div></article>
+        <article class="skill-card reveal"><span class="skill-number">05</span><div class="skill-icon">▧</div><h3>Tools</h3><p>VS Code · Google Colab · GitHub</p><div class="skill-bar"><i style="--level:80%"></i></div></article>
+      </div>
+    </section>
+
+    <section class="section-shell section-block" id="projects">
+      <div class="section-label reveal"><span>03</span> / SELECTED WORK</div>
+      <div class="section-intro project-intro reveal"><h2>Ideas made <span class="gradient-text">real.</span></h2><p>A selection of academic and engineering projects.</p></div>
+      <div class="projects-grid">
+        <article class="project-card project-feature reveal"><div class="project-visual attendance-visual"><div class="scan-frame"><span class="scan-corner tl"></span><span class="scan-corner tr"></span><span class="scan-corner bl"></span><span class="scan-corner br"></span><div class="scan-face"><div class="face-eye eye-left"></div><div class="face-eye eye-right"></div><div class="face-nose"></div><div class="face-mouth"></div></div><div class="scan-line"></div><span class="scan-tag">FACE MATCH · VERIFIED</span></div><span class="visual-code">CV / 2026</span></div><div class="project-info"><div class="project-topline"><span>01 — COMPUTER VISION</span><span>2026</span></div><h3>Live Video Feed Based<br>Online Attendance Tool</h3><p>Real-time attendance for online classes using a hybrid deep-learning face recognition pipeline.</p><div class="tags"><span>YOLOv8</span><span>ArcFace</span><span>CosFace</span><span>Python</span><span>OpenCV</span></div><div class="project-result"><strong>99.89%</strong><span>reported face recognition accuracy</span></div></div></article>
+        <article class="project-card reveal"><div class="project-visual thyroid-visual"><div class="xray-card"><div class="xray-orb"></div><div class="xray-ring"></div><span>MODEL ANALYSIS</span><b>90%<sup>+</sup></b><small>ACCURACY</small></div><span class="visual-code">ML / 2025</span></div><div class="project-info"><div class="project-topline"><span>02 — MACHINE LEARNING</span><span>2025</span></div><h3>Thyroid Detection</h3><p>YOLOv8 object detection model trained on a dataset of 4,000+ X-ray images.</p><div class="tags"><span>YOLOv8</span><span>Python</span><span>OpenCV</span></div></div></article>
+        <article class="project-card reveal"><div class="project-visual fuel-visual"><div class="fuel-dashboard"><div class="fuel-gauge"><div class="gauge-value">72<span>%</span></div></div><div class="fuel-lines"><i></i><i></i><i></i></div><span>LIVE FUEL MONITOR</span></div><span class="visual-code">IOT / 2024</span></div><div class="project-info"><div class="project-topline"><span>03 — EMBEDDED SYSTEMS</span><span>2024</span></div><h3>Fuel Management System</h3><p>Microcontroller-based solution using GPS and a float sensor to monitor fuel, estimate mileage and alert drivers to nearby stations.</p><div class="tags"><span>Embedded C</span><span>GPS</span><span>Microcontroller</span></div><p class="publication-note">IEEE Xplore · i-Pact 2025 · Paper #65952</p></div></article>
+      </div>
+    </section>
+
+    <section class="section-shell section-block" id="experience">
+      <div class="section-label reveal"><span>04</span> / EXPERIENCE</div>
+      <div class="section-intro reveal"><h2>Learning by <span class="gradient-text">building.</span></h2><p>Internship experience across frontend, backend and machine learning.</p></div>
+      <div class="timeline">
+        <article class="timeline-item reveal"><div class="timeline-date">AUG 2025 — SEP 2025</div><div class="timeline-marker"></div><div class="timeline-content"><div class="timeline-company">SHADOW FOX <span>· FRONT-END DEVELOPMENT INTERN</span></div><h3>Crafting responsive interfaces</h3><p>Developed responsive UI components using React JS and Tailwind CSS, improving page consistency across devices.</p><div class="tags"><span>React</span><span>Tailwind CSS</span></div></div></article>
+        <article class="timeline-item reveal"><div class="timeline-date">MAY 2025 — JUN 2025</div><div class="timeline-marker"></div><div class="timeline-content"><div class="timeline-company">NLC INDIA LIMITED <span>· BACK-END DEVELOPMENT INTERN</span></div><h3>Building full-stack functionality</h3><p>Developed a full-stack web application using Spring Boot, React, JavaScript and SQL, implementing REST APIs, database integration and CRUD functionality.</p><div class="tags"><span>Spring Boot</span><span>React</span><span>JavaScript</span><span>SQL</span></div></div></article>
+        <article class="timeline-item reveal"><div class="timeline-date">JUN 2024 — JUL 2024</div><div class="timeline-marker"></div><div class="timeline-content"><div class="timeline-company">MIZORAM UNIVERSITY <span>· MACHINE LEARNING RESEARCH INTERN</span></div><h3>Experimenting with predictive models</h3><p>Trained and benchmarked XGBoost, Random Forest and Bagging Regressor on weather data, evaluating results with RMSE, MAE and R².</p><div class="tags"><span>Python</span><span>Machine Learning</span><span>Model Evaluation</span></div></div></article>
+      </div>
+    </section>
+
+    <section class="section-shell section-block recognition-section" id="recognition">
+      <div class="section-label reveal"><span>05</span> / RECOGNITION</div>
+      <div class="recognition-grid">
+        <div class="recognition-card reveal"><span class="recognition-icon">✦</span><div><h3>IEEE YESIST 12</h3><p>Finalist · Maker Fair 2024</p></div><span class="recognition-arrow">↗</span></div>
+        <div class="recognition-card reveal"><span class="recognition-icon">⌁</span><div><h3>EDII Hackathon</h3><p>Semi-finalist · Tamil Nadu Government Initiative</p></div><span class="recognition-arrow">↗</span></div>
+        <div class="recognition-card reveal"><span class="recognition-icon">◎</span><div><h3>IEEE Xplore Publication</h3><p>Fuel Management System · i-Pact 2025</p></div><span class="recognition-arrow">↗</span></div>
+        <div class="recognition-card reveal"><span class="recognition-icon">✧</span><div><h3>Java Certification</h3><p>NASSCOM FutureSkills Prime · Gold</p></div><span class="recognition-arrow">↗</span></div>
+        <div class="recognition-card reveal"><span class="recognition-icon">◉</span><div><h3>APTIS ESOL</h3><p>British Council certification</p></div><span class="recognition-arrow">↗</span></div>
+      </div>
+    </section>
+
+    <section class="section-shell contact-section" id="contact">
+      <div class="contact-orb" aria-hidden="true"></div><div class="section-label reveal"><span>06</span> / NEXT CHAPTER</div>
+      <div class="contact-content reveal"><p class="eyebrow">HAVE A ROLE, IDEA OR OPPORTUNITY?</p><h2>Let's build<br>something <span class="gradient-text">meaningful.</span></h2><a class="button button-primary contact-main" href="mailto:neytsanjay@gmail.com">Start a conversation <span>↗</span></a><div class="social-links"><a href="mailto:neytsanjay@gmail.com">EMAIL ↗</a><a href="https://www.linkedin.com/in/sanjayaakash-t-295451279" target="_blank" rel="noreferrer">LINKEDIN ↗</a><a href="https://github.com/Sanjayaakash" target="_blank" rel="noreferrer">GITHUB ↗</a></div></div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><a class="brand" href="#home"><span class="brand-mark">S<span>.</span></span><span>SANJAYAAKASH</span></a><span>DESIGNED & BUILT WITH CURIOSITY.</span><span>© <span id="year"></span> SANJAYAAKASH T</span></footer>
   <script src="script.js"></script>
 </body>
 </html>
-
-
-
