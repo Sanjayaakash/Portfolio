@@ -59,3 +59,11 @@ a,button,.rail-link{touch-action:manipulation}
 .brand-mark:hover{border-color:var(--acid);box-shadow:0 0 26px rgba(199,255,107,.2);transform:rotate(-5deg)}
 .rail-logo{width:36px;height:36px;border:1px solid rgba(199,255,107,.45);border-radius:11px 4px 11px 4px;background:linear-gradient(145deg,rgba(199,255,107,.13),rgba(182,156,255,.1));box-shadow:0 0 20px rgba(199,255,107,.12)}
 .rail-logo svg{width:25px;height:25px}
+
+
+/* === LIVE AURORA BACKGROUND === */
+body{position:relative;isolation:isolate;background:#060812}
+body:before{content:"";position:fixed;inset:-35%;z-index:-3;pointer-events:none;background:radial-gradient(ellipse at 18% 28%,rgba(65,95,255,.26),transparent 32%),radial-gradient(ellipse at 72% 22%,rgba(164,73,224,.2),transparent 30%),radial-gradient(ellipse at 55% 72%,rgba(36,211,190,.14),transparent 34%),radial-gradient(ellipse at 88% 82%,rgba(199,255,107,.09),transparent 26%);background-size:140% 140%;filter:blur(34px);opacity:.95;animation:liveAurora 22s ease-in-out infinite alternate;will-change:transform,background-position}
+body:after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;opacity:.16;background-image:linear-gradient(rgba(145,165,220,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(145,165,220,.08) 1px,transparent 1px);background-size:72px 72px;mask-image:radial-gradient(ellipse at center,black,transparent 78%)}
+@keyframes liveAurora{0%{transform:translate3d(-3%, -2%,0) rotate(-5deg) scale(1);background-position:0% 30%}50%{transform:translate3d(2%,3%,0) rotate(4deg) scale(1.08);background-position:70% 60%}100%{transform:translate3d(-1%,2%,0) rotate(-2deg) scale(1.04);background-position:100% 20%}}
+@media(prefers-reduced-motion:reduce){body:before{animation:none}}
