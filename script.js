@@ -1,129 +1,72 @@
-const $ = (s, r = document) => r.querySelector(s);
-const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+(() => {
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const menuButton = document.querySelector(".menu-toggle");
+  const nav = document.querySelector(".nav");
 
-document.addEventListener("DOMContentLoaded", () => {
-  const observer = new IntersectionObserver(
-    (entries) =>
-      entries.forEach(
-        (e) => e.isIntersecting && e.target.classList.add("show")
-      ),
-    { threshold: 0.12 }
-  );
-  $$(".fade-up").forEach((el) => observer.observe(el));
+  menuButton?.addEventListener("click", () => {
+    const isOpen = nav.classList.toggle("open");
+    menuButton.setAttribute("aria-expanded", String(isOpen));
+  });
 
-  const links = $$(".nav-link");
-  const sections = ["home", "about", "works", "contact"].map((id) =>
-    $("#" + id)
-  );
-  const setActive = (id) => {
-    links.forEach((a) =>
-      a.classList.toggle("active", a.getAttribute("href") === `#${id}`)
-    );
-  };
-  const spy = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((e) => {
-        if (e.isIntersecting) setActive(e.target.id);
-      });
-    },
-    { rootMargin: "-45% 0px -50% 0px", threshold: 0.01 }
-  );
-  sections.forEach((s) => spy.observe(s));
-
-  links.forEach((a) => {
-    a.addEventListener("click", (e) => {
-      e.preventDefault();
-      const id = a.getAttribute("href").slice(1);
-      const target = $("#" + id);
-      const y = target.getBoundingClientRect().top + window.pageYOffset - 20;
-      window.scrollTo({ top: y, behavior: "smooth" });
+  nav?.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      nav.classList.remove("open");
+      menuButton?.setAttribute("aria-expanded", "false");
     });
   });
 
-  const typingTarget = $(".typing");
-  if (typingTarget) {
-    const phrases = [
-      "Front-End Developer",
-      "UI/UX Enthusiast",
-      "Problem Solver",
-    ];
-    let i = 0,
-      j = 0,
-      deleting = false;
-
-    const type = () => {
-      const word = phrases[i];
-      typingTarget.textContent = deleting
-        ? word.slice(0, j--)
-        : word.slice(0, j++);
-
-      const base = deleting ? 55 : 115;
-      if (!deleting && j > word.length + 1) {
-        deleting = true;
-        setTimeout(type, 1200);
-      } else if (deleting && j < 0) {
-        deleting = false;
-        i = (i + 1) % phrases.length;
-        setTimeout(type, 250);
-      } else {
-        setTimeout(type, base);
+  const revealObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        observer.unobserve(entry.target);
       }
-    };
-    type();
+    });
+  }, { threshold: 0.12, rootMargin: "0px 0px -35px 0px" });
+
+  document.querySelectorAll(".reveal").forEach((element) => revealObserver.observe(element));
+
+  const progress = document.querySelector(".scroll-progress");
+  const updateProgress = () => {
+    const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+    const amount = scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0;
+    if (progress) progress.style.width = amount + "%";
+  };
+  window.addEventListener("scroll", updateProgress, { passive: true });
+  updateProgress();
+
+  const words = ["intelligent", "beautiful", "useful", "human"];
+  const wordElement = document.querySelector("#rotating-word");
+  if (wordElement && !reduceMotion) {
+    let index = 0;
+    window.setInterval(() => {
+      wordElement.animate(
+        [{ opacity: 1, transform: "translateY(0)" }, { opacity: 0, transform: "translateY(-10px)" }],
+        { duration: 220, easing: "ease-in", fill: "forwards" }
+      ).onfinish = () => {
+        index = (index + 1) % words.length;
+        wordElement.textContent = words[index];
+        wordElement.animate(
+          [{ opacity: 0, transform: "translateY(10px)" }, { opacity: 1, transform: "translateY(0)" }],
+          { duration: 300, easing: "ease-out", fill: "forwards" }
+        );
+      };
+    }, 2400);
   }
 
-  const tiltCards = $$(".card");
-  tiltCards.forEach((card) => {
-    let enter = false;
-    card.addEventListener("mousemove", (e) => {
-      const rect = card.getBoundingClientRect();
-      const x = (e.clientX - rect.left) / rect.width; // 0..1
-      const y = (e.clientY - rect.top) / rect.height; // 0..1
-      const rotX = (0.5 - y) * 8; // tilt limits
-      const rotY = (x - 0.5) * 10;
-      card.classList.add("tilting");
-      card.style.transform = `perspective(1000px) rotateX(${rotX}deg) rotateY(${rotY}deg) translateZ(0)`;
+  const heroArt = document.querySelector(".hero-art");
+  if (heroArt && !reduceMotion && window.matchMedia("(pointer: fine)").matches) {
+    heroArt.addEventListener("pointermove", (event) => {
+      const rect = heroArt.getBoundingClientRect();
+      const x = (event.clientX - rect.left) / rect.width - 0.5;
+      const y = (event.clientY - rect.top) / rect.height - 0.5;
+      heroArt.style.transform = `perspective(1000px) rotateY(${x * 5}deg) rotateX(${-y * 5}deg)`;
     });
-    ["mouseleave", "blur"].forEach((ev) =>
-      card.addEventListener(ev, () => {
-        card.classList.remove("tilting");
-        card.style.transform = "";
-      })
-    );
-  });
-
-  const slides = $(".slides");
-  const boxes = $$(".work-box", slides);
-  const left = $(".arrow.left");
-  const right = $(".arrow.right");
-  const dotsC = $(".dots");
-  if (slides && boxes.length) {
-    boxes.forEach((_, i) => {
-      const dot = document.createElement("span");
-      if (i === 0) dot.classList.add("active");
-      dotsC.appendChild(dot);
+    heroArt.addEventListener("pointerleave", () => {
+      heroArt.style.transform = "";
     });
-    const dots = $$(".dots span");
-    let idx = 0,
-      timer;
-
-    const show = (i) => {
-      idx = (i + boxes.length) % boxes.length;
-      slides.style.transform = `translateX(-${idx * 100}%)`;
-      dots.forEach((d) => d.classList.remove("active"));
-      dots[idx].classList.add("active");
-    };
-    const next = () => show(idx + 1);
-    const prev = () => show(idx - 1);
-
-    right?.addEventListener("click", next);
-    left?.addEventListener("click", prev);
-    dots.forEach((d, i) => d.addEventListener("click", () => show(i)));
-
-    const play = () => (timer = setInterval(next, 5000));
-    const stop = () => timer && clearInterval(timer);
-    play();
-    slides.addEventListener("mouseenter", stop);
-    slides.addEventListener("mouseleave", play);
   }
-});
+
+  const year = document.querySelector("#year");
+  if (year) year.textContent = new Date().getFullYear();
+})();
